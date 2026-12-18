@@ -24,3 +24,25 @@ function startGame() {
   gameOver = false;
   winner = 0;
 }
+
+function switchPlayer() {
+  currentPlayer = (currentPlayer === 1) ? 2 : 1;
+}
+
+function getFreeRow(col) {
+  for (let r = ROWS - 1; r >= 0; r--) {  
+    if (board[r][col] === EMPTY) {
+      return r;
+    }
+  }
+  return -1;                           
+}
+
+function playMove(col) {
+  if (gameOver) return "over";
+  const row = getFreeRow(col);
+  if (row === -1) return "full";
+  board[row][col] = currentPlayer;
+  switchPlayer();
+  return "next";
+}
