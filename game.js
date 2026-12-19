@@ -1,11 +1,15 @@
 const ROWS = 6;
 const COLS = 7;
 const EMPTY = 0;          
+const TURN_SECONDS = 10;
 
 let board = [];
 let currentPlayer = 1;
 let gameOver = false;
 let winner = 0;
+let scores = { 1: 0, 2: 0 };
+let timeLeft = TURN_SECONDS;
+let timerId = null;
 
 function createBoard() {
   board = [];
@@ -35,7 +39,7 @@ function getFreeRow(col) {
       return r;
     }
   }
-  return -1;                            
+  return -1;                              
 }
 
 function countInDirection(row, col, dRow, dCol) {
@@ -77,6 +81,7 @@ function playMove(col) {
   if (checkWin(row, col)) {
     gameOver = true;
     winner = currentPlayer;
+    scores[currentPlayer]++;
     return "win";
   }
   if (isBoardFull()) {
@@ -85,4 +90,32 @@ function playMove(col) {
   }
   switchPlayer();
   return "next";
+}
+
+function startTimer(onTick, onTimeout) {
+  stopTimer();                       
+  timeLeft = TURN_SECONDS;
+  onTick(timeLeft);
+  timerId = setInterval(function () {
+    timeLeft--;
+    onTick(timeLeft);
+    if (timeLeft <= 0) {
+      stopTimer();
+      onTimeout();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  clearInterval(timerId);
+  timerId = null;
+}
+
+function skipTurn() {
+  if (gameOver) return;
+  switchPlayer();
+}
+
+function resetScores() {
+  scores = { 1: 0, 2: 0 };
 }
