@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect 4+</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <h1>Connect 4+</h1>
+      <div class="timer-box">
+        <span id="timer">00:10</span>
+        <small>REMAINING</small>
+      </div>
+      <p id="status-message" class="status">Player 1's Turn (Red)</p>
+    </header>
+
+    <main class="game-area">
+      <div id="player1-card" class="player-card active-p1">
+        <div class="disc-icon red"></div>
+        <h2>PLAYER 1</h2>
+        <p class="score">SCORE: <span id="score1">0</span></p>
+      </div>
+
+      <div class="board-wrapper">
+        <div class="col-numbers">
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+        </div>
+        <div id="board" class="board"></div>
+      </div>
+
+      <div id="player2-card" class="player-card">
+        <div class="disc-icon yellow"></div>
+        <h2>PLAYER 2</h2>
+        <p class="score">SCORE: <span id="score2">0</span></p>
+      </div>
+    </main>
+
+    <footer class="controls">
+      <button id="reset-game-btn" class="btn">RESET GAME</button>
+      <button id="reset-scores-btn" class="btn secondary">RESET SCORES</button>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
