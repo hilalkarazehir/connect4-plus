@@ -21,3 +21,22 @@ We looked at two popular free Connect 4 websites, Papergames and Coolmath Games.
 | Extra strategy | No | No | 2 jokers (planned) |
 
 Connect 4+ keeps the simple access of these sites but removes the ads and adds the timer and jokers.
+
+## 3. Requirements and Scope
+
+**Functional requirements**
+
+- A 6x7 board for two players on the same computer. Discs fall to the lowest free cell of the chosen column.
+- Players take turns. A move in a full column is not allowed.
+- The game detects four in a row (horizontal, vertical, diagonal) and a draw when the board is full.
+- Each move has a 10-second limit. When time runs out, the turn passes to the other player.
+- The game keeps a score for each player. "Reset Game" starts a new round and keeps the score, "Reset Scores" sets the score to 0.
+- Planned: two jokers per player (Lock Column and Remove Disc), and extras such as sound, dark mode and a winning animation.
+
+**Non-functional requirements**
+
+- No ads, no account, no installation. It runs in the browser.
+- The board fits phone and desktop screens.
+- The code is simple and readable.
+
+**Out of scope:** online multiplayer, playing against the computer (AI), and user accounts.
