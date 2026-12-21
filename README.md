@@ -2,7 +2,10 @@
 
 Connect 4+ is a clean, ad-free local two-player web game built with HTML, CSS, and JavaScript. It brings a fast-paced twist to classic Connect 4 with a 10-second turn timer and planned strategic jokers, designed for quick matches right in the browser with no account or installation required.
 
-![Connect 4+ Screenshot](screenshots/gameplay.png)
+![Connect 4+ Screenshot](screenshots/gameplay.png) 
+![Connect 4+ Win Screen](screenshots/gameplay2.png)
+
+
 
 ## Features
 
