@@ -40,3 +40,33 @@ Connect 4+ keeps the simple access of these sites but removes the ads and adds t
 - The code is simple and readable.
 
 **Out of scope:** online multiplayer, playing against the computer (AI), and user accounts.
+
+## 4. Design
+
+The code is split into game rules (`game.js`) and screen code (`ui.js`, `index.html`, `style.css`). `game.js` never touches the page. `ui.js` draws the board, reads clicks and calls the functions of `game.js`.
+
+The board is a two-dimensional array `board[row][col]` with 6 rows and 7 columns: 0 means empty, 1 is Player 1 (red) and 2 is Player 2 (yellow).
+
+The main function is `playMove(col)`. It returns a text result (`"next"`, `"win"`, `"draw"`, `"full"` or `"over"`) so that `ui.js` knows what to show.
+
+```
+click on a column
+      |
+      v
+playMove(col): game over or column full? --> nothing changes
+      |
+      v
+put the disc on the lowest free cell
+      |
+      v
+four in a row? --yes--> winner, score +1
+      | no
+      v
+board full? ----yes--> draw
+      | no
+      v
+switch player, redraw the board, restart the 10-second timer
+```
+
+To check for a win, only the newest disc is examined. In each of the four line directions (horizontal, vertical, two diagonals) the code counts same-colored discs on both sides of it. If the total with the new disc is 4 or more, the player wins.
+
