@@ -1,3 +1,7 @@
+:root {
+  --cell: min(56px, calc((100vw - 128px) / 7));
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -116,7 +120,7 @@ body {
 
 .col-numbers {
   display: grid;
-  grid-template-columns: repeat(7, 56px);
+  grid-template-columns: repeat(7, var(--cell));
   gap: 10px;
   margin-bottom: 8px;
   padding: 0 14px;
@@ -136,8 +140,8 @@ body {
 
 .board {
   display: grid;
-  grid-template-columns: repeat(7, 56px);
-  grid-template-rows: repeat(6, 56px);
+  grid-template-columns: repeat(7, var(--cell));
+  grid-template-rows: repeat(6, var(--cell));
   gap: 10px;
   background-color: #1e293b;
   padding: 14px;
@@ -146,8 +150,8 @@ body {
 }
 
 .cell {
-  width: 56px;
-  height: 56px;
+  width: var(--cell);
+  height: var(--cell);
   border-radius: 50%;
   background-color: #f8fafc;
   cursor: pointer;

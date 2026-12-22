@@ -13,7 +13,7 @@ Connect 4+ is a clean, ad-free local two-player web game built with HTML, CSS, a
 - **Win & Draw Detection:** Automatic checks for horizontal, vertical, diagonal wins, and full-board draws.
 - **10-Second Turn Timer:** Countdown for each move; if time runs out, the turn automatically passes to the opponent.
 - **Score Tracking:** Keeps track of wins for both players across rounds.
-- **Reset & Quit Controls:** Reset clears the board while keeping scores; Quit resets both the board and scores.
+- **Reset Controls:** Reset Game clears the board and keeps the scores; Reset Scores sets both scores to 0 and starts a new board.
 - **Strategic Jokers (Planned):** Lock Column and Remove Disc mechanics to be added in the next milestone.
 
 ## How to Play
@@ -32,7 +32,7 @@ No installation or external libraries are needed.
 
 1. Clone or download this repository:
    ```bash
-   git clone [https://github.com/hilalkarazehir/connect4-plus.git](https://github.com/hilalkarazehir/connect4-plus.git)
+   git clone https://github.com/hilalkarazehir/connect4-plus.git
    ```
    *(Or click **Code → Download ZIP** on GitHub and extract the folder.)*
 2. Open the `connect4-plus` folder.

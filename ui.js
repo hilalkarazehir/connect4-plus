@@ -57,7 +57,11 @@ function beginTurnTimer() {
 
 function handleColumnClick(col) {
   const result = playMove(col);
-  if (result === "over" || result === "full") return;
+  if (result === "over") return;
+  if (result === "full") {
+    statusEl.textContent = "Column is full! Choose another one.";
+    return;
+  }
 
   renderBoard();
 
